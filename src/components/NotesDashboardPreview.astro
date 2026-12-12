@@ -1,63 +1,132 @@
 ---
+import { notes, typeLabels } from '../data/previewNotes.js';
 import '../styles/notes-dashboard-preview.css';
 
-const notes = Array.from({ length: 7 });
-const noteWidths = [68, 76, 57, 83, 62, 72, 54];
+const icons = {
+	notes: '<path d="M6 3.75h8.5L19 8.3v11.95H6z"/><path d="M14 3.75V9h5M9 13h7m-7 3h7"/>',
+	pin: '<path d="m15.5 3.5 5 5-3.4.8-3.3 4.8-4.9-4.9 4.8-3.3z"/><path d="m9 9-5.5 5.5"/>',
+	trash: '<path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5"/>',
+	inbox: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
+	sent: '<path d="M4 12 20 4l-6 16-2.5-6.5z"/>',
+	private: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+	search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>',
+	plus: '<path d="M12 5v14M5 12h14"/>',
+	chevronRight: '<path d="m9 6 6 6-6 6"/>',
+	chevronDown: '<path d="m6 9 6 6 6-6"/>',
+};
+
+const navigation = [
+	{ icon: 'notes', label: 'All notes', count: notes.length },
+	{ icon: 'pin', label: 'Pinned', count: 2 },
+	{ icon: 'trash', label: 'Trash', count: 0 },
+];
+
+const shared = [
+	{ icon: 'inbox', label: 'Inbox', count: notes.filter((note) => note.type === 'inbox').length, badge: true },
+	{ icon: 'sent', label: 'Sent', count: notes.filter((note) => note.type === 'sent').length },
+];
 ---
 
-<div class="notes-app-preview" id="notes" aria-hidden="true">
-	<aside class="notes-app-preview__aside">
-		<span class="profile"></span>
-		<div class="collection-labels">
-			<span class="label label--active">
-				<svg class="icon" viewBox="0 0 24 24"><path d="M6 3.75h8.5L19 8.3v11.95H6z"/><path d="M14 3.75V9h5M9 13h7m-7 3h7"/></svg>
-			</span>
-			<span class="label">
-				<svg class="icon" viewBox="0 0 24 24"><path d="m15.5 3.5 5 5-3.4.8-3.3 4.8-4.9-4.9 4.8-3.3z"/><path d="m9 9-5.5 5.5m3 2 2-2m-4 5 5-5"/></svg>
-			</span>
-			<span class="label">
-				<svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5"/></svg>
-			</span>
-		</div>
-	</aside>
-
-	<div class="notes-app-preview__main">
-		{notes.map((_, index) => (
-			<div class="placeholder-note-item">
-				<span class="profile profile--small"></span>
-				<div class="placeholder-note-item__content">
-					<span class="placeholder-line placeholder-line--wither" style={`width: ${noteWidths[index]}%`}></span>
-					<span class="placeholder-line placeholder-line--wither" style="width: 100%"></span>
-				</div>
+<div class="preview" id="notes" aria-hidden="true">
+	<aside class="preview__sidebar">
+		<img class="preview__logo" src="/messafy_logo.webp" alt="" width="498" height="120" />
+		{[navigation, shared].map((items, group) => (
+			<div class="preview__nav">
+				{group === 1 && <span class="preview__nav-title">Shared</span>}
+				{items.map((item, index) => (
+					<span class:list={['preview__nav-item', { 'preview__nav-item--active': group === 0 && index === 0 }]}>
+						<svg class="preview__icon" viewBox="0 0 24 24" set:html={icons[item.icon]} />
+						<span class="preview__nav-label">{item.label}</span>
+						<span class:list={['preview__count', { 'preview__count--badge': item.badge }]}>{item.count}</span>
+					</span>
+				))}
 			</div>
 		))}
+	</aside>
+
+	<div class="preview__list">
+		<div class="preview__list-header">
+			<div>
+				<span class="preview__list-title">All Notes</span>
+				<span class="preview__list-subtitle">{notes.length} notes</span>
+			</div>
+			<span class="preview__new-note">
+				<svg class="preview__icon" viewBox="0 0 24 24" set:html={icons.plus} />
+				New Note
+			</span>
+		</div>
+		<div class="preview__search">
+			<svg class="preview__icon" viewBox="0 0 24 24" set:html={icons.search} />
+			Search notes...
+			<kbd>Ctrl K</kbd>
+		</div>
+		<div class="preview__cards">
+			{notes.map((note, index) => (
+				<div class:list={['preview__card', { 'preview__card--active': index === 0 }]} data-note={index}>
+					<div class="preview__card-meta">
+						<span>{note.date}</span>
+						<span class:list={['preview__type', `preview__type--${note.type}`]}>
+							<svg class="preview__icon" viewBox="0 0 24 24" set:html={icons[note.type]} />
+							{typeLabels[note.type]}
+						</span>
+					</div>
+					<span class="preview__card-title">{note.title}</span>
+					<span class="preview__card-excerpt">{note.body[0]}</span>
+				</div>
+			))}
+		</div>
 	</div>
 
-	<div class="notes-app-preview__editor">
-		<div class="notes-app-preview__editor-heading">
-			<span class="placeholder-line placeholder-line--white" style="width: 38%"></span>
-			<span class="placeholder-line placeholder-line--wither" style="width: 24%"></span>
+	{notes.map((note, index) => (
+		<div class="preview__editor" data-editor={index} hidden={index !== 0}>
+			<div class="preview__topbar">
+				<span class="preview__crumb">
+					<svg class="preview__icon" viewBox="0 0 24 24" set:html={icons.notes} />
+					All notes
+				</span>
+				<svg class="preview__icon preview__crumb-separator" viewBox="0 0 24 24" set:html={icons.chevronRight} />
+				<span class="preview__crumb-title">{note.title}</span>
+			</div>
+			<div class="preview__document">
+				<span class="preview__title">{note.title}</span>
+				<span class="preview__byline">Edited {note.date.toLowerCase()}</span>
+				<div class="preview__chips">
+					<span class="preview__chip">
+						<svg class="preview__icon" viewBox="0 0 24 24" set:html={icons[note.type]} />
+						{typeLabels[note.type]}
+						<svg class="preview__icon" viewBox="0 0 24 24" set:html={icons.chevronDown} />
+					</span>
+					<span class="preview__chip preview__chip--dashed">
+						<svg class="preview__icon" viewBox="0 0 24 24" set:html={icons.plus} />
+						Add tag
+					</span>
+				</div>
+				{note.body.map((paragraph) => <p class="preview__paragraph">{paragraph}</p>)}
+			</div>
 		</div>
-		<div class="notes-app-preview__editor-paragraph">
-			<span class="placeholder-line placeholder-line--wither" style="width: 100%"></span>
-			<span class="placeholder-line placeholder-line--wither" style="width: 91%"></span>
-			<span class="placeholder-line placeholder-line--wither" style="width: 96%"></span>
-			<span class="placeholder-line placeholder-line--wither" style="width: 67%"></span>
-		</div>
-		<div class="notes-app-preview__editor-paragraph">
-			<span class="placeholder-line placeholder-line--wither" style="width: 87%"></span>
-			<span class="placeholder-line placeholder-line--wither" style="width: 54%"></span>
-		</div>
-		<div class="notes-app-preview__editor-checklist">
-			<div class="notes-app-preview__editor-check"><span></span><i class="placeholder-line placeholder-line--wither" style="width: 44%"></i></div>
-			<div class="notes-app-preview__editor-check"><span></span><i class="placeholder-line placeholder-line--wither" style="width: 58%"></i></div>
-			<div class="notes-app-preview__editor-check"><span></span><i class="placeholder-line placeholder-line--wither" style="width: 47%"></i></div>
-		</div>
-		<div class="notes-app-preview__editor-paragraph">
-			<span class="placeholder-line placeholder-line--wither" style="width: 94%"></span>
-			<span class="placeholder-line placeholder-line--wither" style="width: 100%"></span>
-			<span class="placeholder-line placeholder-line--wither" style="width: 82%"></span>
-			<span class="placeholder-line placeholder-line--wither" style="width: 56%"></span>
-		</div>
-	</div>
+	))}
 </div>
+
+<script>
+	const preview = document.querySelector<HTMLElement>('.preview');
+
+	const select = (item: HTMLElement, activeClass: string) => {
+		preview?.querySelectorAll(`.${activeClass}`).forEach((active) => active.classList.remove(activeClass));
+		item.classList.add(activeClass);
+	};
+
+	preview?.addEventListener('click', (event) => {
+		const target = event.target as HTMLElement;
+		const card = target.closest<HTMLElement>('.preview__card');
+		const navItem = target.closest<HTMLElement>('.preview__nav-item');
+
+		if (card) {
+			select(card, 'preview__card--active');
+			preview.querySelectorAll<HTMLElement>('.preview__editor').forEach((editor) => {
+				editor.hidden = editor.dataset.editor !== card.dataset.note;
+			});
+		}
+
+		if (navItem) select(navItem, 'preview__nav-item--active');
+	});
+</script>

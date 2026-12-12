@@ -8,6 +8,9 @@
 	--text-secondary: #d0d6e0;
 	--text-muted: #8a8f98;
 	--accent: #e4f222;
+	--header-height: 64px;
+	--page-max-width: 1320px;
+	--page-gutter: clamp(20px, 4vw, 64px);
 }
 
 * {
@@ -15,12 +18,20 @@
 }
 
 html {
-	scroll-behavior: smooth;
+	color-scheme: dark;
+	scroll-padding-top: var(--header-height);
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
 }
 
 body {
-	min-width: 320px;
-	min-height: 100vh;
+	min-height: 100svh;
 	margin: 0;
 	background: var(--page-background);
 	color: var(--text-primary);
@@ -30,6 +41,8 @@ body {
 	line-height: var(--line-height-body);
 	letter-spacing: -0.01em;
 	font-feature-settings: 'cv01' 1, 'ss03' 1, 'zero' 1;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
 a {

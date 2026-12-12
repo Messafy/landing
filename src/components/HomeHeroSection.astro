@@ -6,18 +6,18 @@ import { appUrls } from '../config/appUrls.js';
 import '../styles/home-hero-section.css';
 ---
 
-<section class="hero-section" id="features" aria-labelledby="hero-title">
+<section class="hero-section" aria-labelledby="hero-title">
 	<div class="hero-section__content">
 		<TextBadge>Your words. Your identity stays yours.</TextBadge>
-		<Text as="h1" class="title" id="hero-title">Send anonymous messages. Say what you really feel.</Text>
-		<Text as="p" class="hero-section__description" color="secondary" align="start">
+		<Text as="h1" class="hero-section__title" id="hero-title"><span class="hero-section__title-line">Send anonymous messages.</span> <span class="hero-section__title-line">Say what you really feel.</span></Text>
+		<Text as="p" class="hero-section__description" color="secondary">
 			Messafy is a social space to create notes and send anonymous messages to others.
 			<Text as="strong" color="primary" weight="semibold">Share an opinion, a secret or a confession</Text> without revealing who you are.
 		</Text>
 
 		<div class="hero-section__actions">
 			<Link href={appUrls.register} class="hero-section__action hero-section__action--primary">Try for free</Link>
-			<Link href="#features" class="hero-section__action hero-section__action--secondary">See how it works</Link>
+			<Link href="#notes" class="hero-section__action hero-section__action--secondary">See how it works</Link>
 		</div>
 	</div>
 </section>

@@ -25,17 +25,22 @@
 		rgba(56, 59, 63, 0.28) 78%,
 		rgba(56, 59, 63, 0) 100%
 	);
-	box-shadow: 0 0 calc(var(--rain-drop-depth) * 0.45px) rgba(138, 143, 152, 0.12);
-	filter: blur(calc((6 - var(--rain-drop-depth)) * 0.07px));
 	opacity: calc(0.08 + (var(--rain-drop-depth) * 0.068));
 	transform: translate3d(0, -12vh, 0) rotate(var(--rain-drop-angle));
 	transform-origin: top center;
 	animation: rain-drop-fall var(--rain-drop-duration) linear var(--rain-drop-delay) infinite;
+	will-change: transform;
 }
 
 @keyframes rain-drop-fall {
 	to {
 		transform: translate3d(var(--rain-drop-drift), 112vh, 0) rotate(var(--rain-drop-angle));
+	}
+}
+
+@media (max-width: 720px) {
+	.rain__drop-position:nth-child(2n) {
+		display: none;
 	}
 }
 

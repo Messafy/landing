@@ -1,18 +1,20 @@
 ---
-import Text from './Text.astro';
+import type { HTMLAttributes } from 'astro/types';
+import '../styles/link.css';
 
-const { href, rel, target, class: classAttribute, className, ...props } = Astro.props;
-const safeRel = target === '_blank' ? rel ?? 'noreferrer' : rel;
+type Props = HTMLAttributes<'a'>;
+
+const { href, rel, target, class: classAttribute, ...props } = Astro.props;
+const opensInNewTab = target === '_blank';
 ---
 
 <a
-	class:list={['link', classAttribute, className]}
+	class:list={['link', classAttribute]}
 	href={href}
-	rel={safeRel}
+	rel={opensInNewTab ? [rel, 'noopener noreferrer'].filter(Boolean).join(' ') : rel}
 	target={target}
 	{...props}
 >
-	<Text as="span" size="link" weight="medium" color="inherit">
-		<slot />
-	</Text>
+	<slot />
+	{opensInNewTab && <span class="visually-hidden"> (opens in a new tab)</span>}
 </a>

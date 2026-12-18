@@ -1,0 +1,20 @@
+{
+  "name": "Messafy Landing",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "remoteUser": "root",
+  "runArgs": ["--security-opt", "label=disable"],
+  "forwardPorts": [4321],
+  "portsAttributes": {
+    "4321": { "label": "Astro" }
+  },
+  "postCreateCommand": "npm ci",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "astro-build.astro-vscode",
+        "editorconfig.editorconfig"
+      ]
+    }
+  }
+}

@@ -10,11 +10,7 @@
   "postCreateCommand": "npm ci",
   "customizations": {
     "vscode": {
-      "extensions": [
-        "anthropic.claude-code",
-        "astro-build.astro-vscode",
-        "editorconfig.editorconfig"
-      ]
+      "extensions": ["anthropic.claude-code", "astro-build.astro-vscode", "editorconfig.editorconfig"]
     }
   }
 }

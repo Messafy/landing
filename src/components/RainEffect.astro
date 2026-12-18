@@ -1,40 +1,40 @@
 ---
-import '../styles/rain-effect.css';
+import '../styles/rain-effect.css'
 
-const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+const clamp = (value, min, max) => Math.min(Math.max(value, min), max)
 
-const random = (seed) => {
-	const value = Math.sin((seed + 1) * 12.9898 + 78.233) * 43758.5453;
-	return value - Math.floor(value);
-};
+const random = seed => {
+    const value = Math.sin((seed + 1) * 12.9898 + 78.233) * 43758.5453
+    return value - Math.floor(value)
+}
 
 const drops = Array.from({ length: 48 }, (_, index) => {
-	const massGrams = 0.03 + random(index + 1) * 0.02;
-	const massKg = massGrams / 1000;
-	const radiusMeters = Math.cbrt((3 * (massKg / 1000)) / (4 * Math.PI));
-	const area = Math.PI * radiusMeters ** 2;
-	const terminalVelocity = Math.sqrt((2 * massKg * 9.81) / (1.225 * area * 0.6));
-	const angle = clamp(Math.atan(2.2 / terminalVelocity) * (180 / Math.PI), 6, 16);
+    const massGrams = 0.03 + random(index + 1) * 0.02
+    const massKg = massGrams / 1000
+    const radiusMeters = Math.cbrt((3 * (massKg / 1000)) / (4 * Math.PI))
+    const area = Math.PI * radiusMeters ** 2
+    const terminalVelocity = Math.sqrt((2 * massKg * 9.81) / (1.225 * area * 0.6))
+    const angle = clamp(Math.atan(2.2 / terminalVelocity) * (180 / Math.PI), 6, 16)
 
-	return {
-		left: (index * 23 + Math.floor(index / 5) * 11) % 104 - 2,
-		top: (index * 31 + Math.floor(index / 7) * 13) % 108 - 12,
-		delay: -((index * 37) % 240) / 100,
-		depth: Math.round(clamp(1 + ((massGrams - 0.03) / 0.02) * 4, 1, 5)),
-		angle,
-		duration: 0.85,
-		drift: Math.tan((angle * Math.PI) / 180) * 900,
-	};
-});
+    return {
+        left: ((index * 23 + Math.floor(index / 5) * 11) % 104) - 2,
+        top: ((index * 31 + Math.floor(index / 7) * 13) % 108) - 12,
+        delay: -((index * 37) % 240) / 100,
+        depth: Math.round(clamp(1 + ((massGrams - 0.03) / 0.02) * 4, 1, 5)),
+        angle,
+        duration: 0.85,
+        drift: Math.tan((angle * Math.PI) / 180) * 900,
+    }
+})
 ---
 
-<div class="rain" aria-hidden="true">
-	{drops.map((drop) => (
-		<span
-			class="rain__drop-position"
-			style={`--rain-drop-left:${drop.left}%;--rain-drop-top:${drop.top}%;--rain-drop-depth:${drop.depth};--rain-drop-angle:-${drop.angle}deg;--rain-drop-delay:${drop.delay}s;--rain-drop-duration:${drop.duration}s;--rain-drop-drift:${drop.drift}px`}
-		>
-			<span class="rain__drop"></span>
-		</span>
-	))}
+<div class='rain' aria-hidden='true'>
+    {drops.map(drop => (
+        <span
+            class='rain__drop-position'
+            style={`--rain-drop-left:${drop.left}%;--rain-drop-top:${drop.top}%;--rain-drop-depth:${drop.depth};--rain-drop-angle:-${drop.angle}deg;--rain-drop-delay:${drop.delay}s;--rain-drop-duration:${drop.duration}s;--rain-drop-drift:${drop.drift}px`}
+        >
+            <span class='rain__drop'></span>
+        </span>
+    ))}
 </div>

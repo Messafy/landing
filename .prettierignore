@@ -1,0 +1,9 @@
+dist
+.astro
+.vercel
+public
+package-lock.json
+*.md
+.github
+.claude
+.mcp.json

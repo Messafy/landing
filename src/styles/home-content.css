@@ -1,36 +1,36 @@
 .home-main {
-	position: relative;
-	z-index: 2;
-	width: 100%;
-	min-width: 0;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-width: 0;
 }
 
 .home-content {
-	display: grid;
-	width: min(100%, var(--page-max-width));
-	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-	align-items: start;
-	gap: clamp(32px, 4vw, 64px);
-	margin-inline: auto;
-	padding: clamp(40px, 4vw, 64px) var(--page-gutter);
+    display: grid;
+    width: min(100%, var(--page-max-width));
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(32px, 4vw, 64px);
+    margin-inline: auto;
+    padding: clamp(40px, 4vw, 64px) var(--page-gutter);
 }
 
 @media (max-width: 1050px) {
-	.home-content {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 56px;
-	}
+    .home-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 56px;
+    }
 }
 
 @media (max-width: 560px) {
-	.home-content {
-		padding-block: 36px 56px;
-		gap: 40px;
-	}
+    .home-content {
+        padding-block: 36px 56px;
+        gap: 40px;
+    }
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
-	.home-content {
-		padding-block: 24px 48px;
-	}
+    .home-content {
+        padding-block: 24px 48px;
+    }
 }

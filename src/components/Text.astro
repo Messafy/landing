@@ -1,56 +1,95 @@
 ---
-import type { HTMLAttributes } from 'astro/types';
-import '../styles/text.css';
+import type { HTMLAttributes } from 'astro/types'
+import '../styles/text.css'
 
-type Tag = 'p' | 'div' | 'span' | 'strong' | 'em' | 'b' | 'i' | 'u' | 'small' | 'mark' | 'code' | 'pre' | 'blockquote' | 'label' | 'li' | 'time' | 'sub' | 'sup' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+type Tag =
+    | 'p'
+    | 'div'
+    | 'span'
+    | 'strong'
+    | 'em'
+    | 'b'
+    | 'i'
+    | 'u'
+    | 'small'
+    | 'mark'
+    | 'code'
+    | 'pre'
+    | 'blockquote'
+    | 'label'
+    | 'li'
+    | 'time'
+    | 'sub'
+    | 'sup'
+    | 'h1'
+    | 'h2'
+    | 'h3'
+    | 'h4'
+    | 'h5'
+    | 'h6'
 
 interface Props extends HTMLAttributes<'p'> {
-	as?: Tag;
-	color?: 'primary' | 'secondary' | 'muted' | 'rain' | 'rain-soft' | 'rain-deep' | 'danger' | 'warning' | 'success' | 'inherit';
-	size?: 'small' | 'body' | 'link' | 'badge' | 'h3' | 'h2' | 'h1';
-	weight?: 'regular' | 'medium' | 'semibold' | 'bold';
-	align?: 'start' | 'center' | 'end' | 'justify';
-	transform?: 'uppercase' | 'lowercase' | 'capitalize';
-	truncate?: 'single' | 'multi';
-	block?: boolean;
-	italic?: boolean;
-	underline?: boolean;
-	strikethrough?: boolean;
+    as?: Tag
+    color?:
+        | 'primary'
+        | 'secondary'
+        | 'muted'
+        | 'rain'
+        | 'rain-soft'
+        | 'rain-deep'
+        | 'danger'
+        | 'warning'
+        | 'success'
+        | 'inherit'
+    size?: 'small' | 'body' | 'link' | 'badge' | 'h3' | 'h2' | 'h1'
+    weight?: 'regular' | 'medium' | 'semibold' | 'bold'
+    align?: 'start' | 'center' | 'end' | 'justify'
+    transform?: 'uppercase' | 'lowercase' | 'capitalize'
+    truncate?: 'single' | 'multi'
+    block?: boolean
+    italic?: boolean
+    underline?: boolean
+    strikethrough?: boolean
 }
 
-const inlineTags = ['b', 'code', 'em', 'i', 'label', 'mark', 'small', 'span', 'strong', 'sub', 'sup', 'time', 'u'];
-const headingTags = ['h1', 'h2', 'h3'];
+const inlineTags = ['b', 'code', 'em', 'i', 'label', 'mark', 'small', 'span', 'strong', 'sub', 'sup', 'time', 'u']
+const headingTags = ['h1', 'h2', 'h3']
 
 const {
-	as: Element = 'p',
-	color = 'inherit',
-	size = headingTags.includes(Element) ? Element : inlineTags.includes(Element) ? undefined : 'body',
-	weight,
-	align,
-	transform,
-	truncate,
-	block,
-	italic,
-	underline,
-	strikethrough,
-	class: classAttribute,
-	...attributes
-} = Astro.props;
+    as: Element = 'p',
+    color = 'inherit',
+    size = headingTags.includes(Element) ? Element : inlineTags.includes(Element) ? undefined : 'body',
+    weight,
+    align,
+    transform,
+    truncate,
+    block,
+    italic,
+    underline,
+    strikethrough,
+    class: classAttribute,
+    ...attributes
+} = Astro.props
 ---
 
 <Element
-	class:list={[
-		'text',
-		`text--color-${color}`,
-		size && `text--size-${size}`,
-		weight && `text--weight-${weight}`,
-		align && `text--align-${align}`,
-		transform && `text--transform-${transform}`,
-		truncate && `text--truncate-${truncate}`,
-		{ 'text--italic': italic, 'text--underline': underline, 'text--strikethrough': strikethrough, 'text--block': block },
-		classAttribute,
-	]}
-	{...attributes}
+    class:list={[
+        'text',
+        `text--color-${color}`,
+        size && `text--size-${size}`,
+        weight && `text--weight-${weight}`,
+        align && `text--align-${align}`,
+        transform && `text--transform-${transform}`,
+        truncate && `text--truncate-${truncate}`,
+        {
+            'text--italic': italic,
+            'text--underline': underline,
+            'text--strikethrough': strikethrough,
+            'text--block': block,
+        },
+        classAttribute,
+    ]}
+    {...attributes}
 >
-	<slot />
+    <slot />
 </Element>

@@ -1,20 +1,20 @@
 ---
-import type { HTMLAttributes } from 'astro/types';
-import '../styles/link.css';
+import type { HTMLAttributes } from 'astro/types'
+import '../styles/link.css'
 
-type Props = HTMLAttributes<'a'>;
+type Props = HTMLAttributes<'a'>
 
-const { href, rel, target, class: classAttribute, ...props } = Astro.props;
-const opensInNewTab = target === '_blank';
+const { href, rel, target, class: classAttribute, ...props } = Astro.props
+const opensInNewTab = target === '_blank'
 ---
 
 <a
-	class:list={['link', classAttribute]}
-	href={href}
-	rel={opensInNewTab ? [rel, 'noopener noreferrer'].filter(Boolean).join(' ') : rel}
-	target={target}
-	{...props}
+    class:list={['link', classAttribute]}
+    href={href}
+    rel={opensInNewTab ? [rel, 'noopener noreferrer'].filter(Boolean).join(' ') : rel}
+    target={target}
+    {...props}
 >
-	<slot />
-	{opensInNewTab && <span class="visually-hidden"> (opens in a new tab)</span>}
+    <slot />
+    {opensInNewTab && <span class='visually-hidden'> (opens in a new tab)</span>}
 </a>

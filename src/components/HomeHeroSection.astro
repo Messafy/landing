@@ -3,30 +3,33 @@ import Link from './Link.astro'
 import TextBadge from './TextBadge.astro'
 import Text from './Text.astro'
 import { appUrls } from '../config/appUrls.js'
+import { useTranslations } from '../i18n/index.js'
 import '../styles/home-hero-section.css'
+
+const t = useTranslations(Astro.currentLocale)
 ---
 
 <section class='hero-section' aria-labelledby='hero-title'>
     <div class='hero-section__content'>
-        <TextBadge>Your words. Your identity stays yours.</TextBadge>
+        <TextBadge>{t('hero.badge')}</TextBadge>
         <Text as='h1' class='hero-section__title' id='hero-title'>
-            <span class='hero-section__title-line'>Send anonymous messages.</span>{' '}
-            <span class='hero-section__title-line'>Say what you really feel.</span>
+            <span class='hero-section__title-line'>{t('hero.titleLine1')}</span>{' '}
+            <span class='hero-section__title-line'>{t('hero.titleLine2')}</span>
         </Text>
         <Text as='p' class='hero-section__description' color='secondary'>
-            Messafy is a social space to create notes and send anonymous messages to others.
+            {t('hero.descriptionStart')}{' '}
             <Text as='strong' color='primary' weight='semibold'>
-                Share an opinion, a secret or a confession
+                {t('hero.descriptionHighlight')}
             </Text>{' '}
-            without revealing who you are.
+            {t('hero.descriptionEnd')}
         </Text>
 
         <div class='hero-section__actions'>
             <Link href={appUrls.register} class='hero-section__action hero-section__action--primary'>
-                Try for free
+                {t('hero.primaryAction')}
             </Link>
             <Link href='#notes' class='hero-section__action hero-section__action--secondary'>
-                See how it works
+                {t('hero.secondaryAction')}
             </Link>
         </div>
     </div>

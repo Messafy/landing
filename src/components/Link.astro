@@ -1,11 +1,13 @@
 ---
 import type { HTMLAttributes } from 'astro/types'
+import { useTranslations } from '../i18n/index.js'
 import '../styles/link.css'
 
 type Props = HTMLAttributes<'a'>
 
 const { href, rel, target, class: classAttribute, ...props } = Astro.props
 const opensInNewTab = target === '_blank'
+const t = useTranslations(Astro.currentLocale)
 ---
 
 <a
@@ -16,5 +18,5 @@ const opensInNewTab = target === '_blank'
     {...props}
 >
     <slot />
-    {opensInNewTab && <span class='visually-hidden'> (opens in a new tab)</span>}
+    {opensInNewTab && <span class='visually-hidden'> {t('common.opensInNewTab')}</span>}
 </a>

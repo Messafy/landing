@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "title": "Messafy · Say what you really feel, anonymously",
+    "description": "Messafy is a social space to create notes and send anonymous messages. Share opinions, secrets and confessions with others without revealing your identity.",
+    "socialImageAlt": "Messafy homepage: send anonymous messages, share opinions, secrets and confessions.",
+    "keywords": "Messafy, anonymous messages, anonymous messaging, anonymous confessions, secrets, opinions, notes, social platform"
+  },
+  "common": {
+    "opensInNewTab": "(opens in a new tab)"
+  },
+  "header": {
+    "signIn": "Sign in",
+    "language": "Language",
+    "switchTo": "Ver en español"
+  },
+  "hero": {
+    "badge": "Your words. Your identity stays yours.",
+    "titleLine1": "Send anonymous messages.",
+    "titleLine2": "Say what you really feel.",
+    "descriptionStart": "Messafy is a social space to create notes and send anonymous messages to others.",
+    "descriptionHighlight": "Share an opinion, a secret or a confession",
+    "descriptionEnd": "without revealing who you are.",
+    "primaryAction": "Try for free",
+    "secondaryAction": "See how it works"
+  },
+  "preview": {
+    "allNotes": "All notes",
+    "pinned": "Pinned",
+    "trash": "Trash",
+    "shared": "Shared",
+    "inbox": "Inbox",
+    "sent": "Sent",
+    "private": "Private",
+    "notesCount": "{{count}} notes",
+    "newNote": "New note",
+    "search": "Search notes...",
+    "edited": "Edited {{date}}",
+    "addTag": "Add tag",
+    "notes": [
+      {
+        "title": "Things I never said",
+        "date": "2 min ago",
+        "type": "inbox",
+        "body": [
+          "To the person who sits next to me at the library: your playlist is great, and thanks for always opening the window.",
+          "I never told you, so I am telling you here without my name."
+        ]
+      },
+      {
+        "title": "Honest feedback",
+        "date": "1 h ago",
+        "type": "sent",
+        "body": [
+          "Your talk was better than you think. The demo failed but nobody cared, the idea came across.",
+          "Next time just take a breath before the first slide."
+        ]
+      },
+      {
+        "title": "Weekend plans",
+        "date": "Yesterday",
+        "type": "private",
+        "body": [
+          "Nothing big this time. Climbing on Saturday, finish my book and call mom. Slow mornings and my phone on silent."
+        ]
+      },
+      {
+        "title": "About your hoodie",
+        "date": "Monday",
+        "type": "inbox",
+        "body": ["I still have your hoodie and I wear it more than I should.", "I am not giving it back."]
+      },
+      {
+        "title": "Ideas",
+        "date": "Sunday",
+        "type": "private",
+        "body": ["A podcast where people read the messages they never sent. No names, just voices."]
+      }
+    ]
+  }
+}

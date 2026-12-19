@@ -5,4 +5,11 @@ import { defineConfig } from 'astro/config'
 export default defineConfig({
     site: 'https://www.messafy.org',
     trailingSlash: 'always',
+    i18n: {
+        locales: ['en', 'es'],
+        defaultLocale: 'en',
+        routing: {
+            prefixDefaultLocale: false,
+        },
+    },
 })

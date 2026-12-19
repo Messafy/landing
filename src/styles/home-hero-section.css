@@ -26,6 +26,11 @@
     line-height: 1.02;
 }
 
+.hero-section__title-line {
+    display: block;
+    text-wrap: balance;
+}
+
 .hero-section__description {
     max-width: 620px;
     margin-bottom: 32px;
@@ -94,10 +99,6 @@
 @media (max-width: 1050px) {
     .hero-section__content {
         max-width: 640px;
-    }
-
-    .hero-section__title-line {
-        display: block;
     }
 }
 

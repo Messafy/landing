@@ -1,6 +1,14 @@
 ---
-import { notes, typeLabels } from '../data/previewNotes.js'
+import { useTranslations } from '../i18n/index.js'
 import '../styles/notes-dashboard-preview.css'
+
+const t = useTranslations(Astro.currentLocale)
+const notes = t('preview.notes')
+const typeLabels = {
+    private: t('preview.private'),
+    inbox: t('preview.inbox'),
+    sent: t('preview.sent'),
+}
 
 const icons = {
     notes: '<path d="M6 3.75h8.5L19 8.3v11.95H6z"/><path d="M14 3.75V9h5M9 13h7m-7 3h7"/>',
@@ -16,14 +24,19 @@ const icons = {
 }
 
 const navigation = [
-    { icon: 'notes', label: 'All notes', count: notes.length },
-    { icon: 'pin', label: 'Pinned', count: 2 },
-    { icon: 'trash', label: 'Trash', count: 0 },
+    { icon: 'notes', label: t('preview.allNotes'), count: notes.length },
+    { icon: 'pin', label: t('preview.pinned'), count: 2 },
+    { icon: 'trash', label: t('preview.trash'), count: 0 },
 ]
 
 const shared = [
-    { icon: 'inbox', label: 'Inbox', count: notes.filter(note => note.type === 'inbox').length, badge: true },
-    { icon: 'sent', label: 'Sent', count: notes.filter(note => note.type === 'sent').length },
+    {
+        icon: 'inbox',
+        label: t('preview.inbox'),
+        count: notes.filter(note => note.type === 'inbox').length,
+        badge: true,
+    },
+    { icon: 'sent', label: t('preview.sent'), count: notes.filter(note => note.type === 'sent').length },
 ]
 ---
 
@@ -32,7 +45,7 @@ const shared = [
         <img class='preview__logo' src='/messafy_logo.webp' alt='' width='498' height='120' />
         {[navigation, shared].map((items, group) => (
             <div class='preview__nav'>
-                {group === 1 && <span class='preview__nav-title'>Shared</span>}
+                {group === 1 && <span class='preview__nav-title'>{t('preview.shared')}</span>}
                 {items.map((item, index) => (
                     <span
                         class:list={['preview__nav-item', { 'preview__nav-item--active': group === 0 && index === 0 }]}
@@ -51,17 +64,17 @@ const shared = [
     <div class='preview__list'>
         <div class='preview__list-header'>
             <div>
-                <span class='preview__list-title'>All Notes</span>
-                <span class='preview__list-subtitle'>{notes.length} notes</span>
+                <span class='preview__list-title'>{t('preview.allNotes')}</span>
+                <span class='preview__list-subtitle'>{t('preview.notesCount', { count: notes.length })}</span>
             </div>
             <span class='preview__new-note'>
                 <svg class='preview__icon' viewBox='0 0 24 24' set:html={icons.plus} />
-                New Note
+                {t('preview.newNote')}
             </span>
         </div>
         <div class='preview__search'>
             <svg class='preview__icon' viewBox='0 0 24 24' set:html={icons.search} />
-            Search notes...
+            {t('preview.search')}
             <kbd>Ctrl K</kbd>
         </div>
         <div class='preview__cards'>
@@ -86,14 +99,14 @@ const shared = [
             <div class='preview__topbar'>
                 <span class='preview__crumb'>
                     <svg class='preview__icon' viewBox='0 0 24 24' set:html={icons.notes} />
-                    All notes
+                    {t('preview.allNotes')}
                 </span>
                 <svg class='preview__icon preview__crumb-separator' viewBox='0 0 24 24' set:html={icons.chevronRight} />
                 <span class='preview__crumb-title'>{note.title}</span>
             </div>
             <div class='preview__document'>
                 <span class='preview__title'>{note.title}</span>
-                <span class='preview__byline'>Edited {note.date.toLowerCase()}</span>
+                <span class='preview__byline'>{t('preview.edited', { date: note.date.toLowerCase() })}</span>
                 <div class='preview__chips'>
                     <span class='preview__chip'>
                         <svg class='preview__icon' viewBox='0 0 24 24' set:html={icons[note.type]} />
@@ -102,7 +115,7 @@ const shared = [
                     </span>
                     <span class='preview__chip preview__chip--dashed'>
                         <svg class='preview__icon' viewBox='0 0 24 24' set:html={icons.plus} />
-                        Add tag
+                        {t('preview.addTag')}
                     </span>
                 </div>
                 {note.body.map(paragraph => (

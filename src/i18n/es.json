@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "title": "Messafy · Di lo que sientes sin dar tu nombre",
+    "description": "Messafy es un espacio social para crear notas y enviar mensajes anónimos. Comparte opiniones, secretos y confesiones sin revelar tu identidad.",
+    "socialImageAlt": "Página de inicio de Messafy: envía mensajes anónimos y comparte opiniones, secretos y confesiones.",
+    "keywords": "Messafy, mensajes anónimos, mensajería anónima, confesiones anónimas, secretos, opiniones, notas, red social"
+  },
+  "common": {
+    "opensInNewTab": "(se abre en una pestaña nueva)"
+  },
+  "header": {
+    "signIn": "Iniciar sesión",
+    "language": "Idioma",
+    "switchTo": "View in English"
+  },
+  "hero": {
+    "badge": "Tus palabras. Tu identidad sigue siendo tuya.",
+    "titleLine1": "Envía mensajes anónimos.",
+    "titleLine2": "Di lo que sientes.",
+    "descriptionStart": "Messafy es un espacio social para crear notas y enviar mensajes anónimos a otras personas.",
+    "descriptionHighlight": "Comparte una opinión, un secreto o una confesión",
+    "descriptionEnd": "sin que nadie sepa quién eres.",
+    "primaryAction": "Pruébalo gratis",
+    "secondaryAction": "Mira cómo funciona"
+  },
+  "preview": {
+    "allNotes": "Todas las notas",
+    "pinned": "Fijadas",
+    "trash": "Papelera",
+    "shared": "Compartidas",
+    "inbox": "Recibidas",
+    "sent": "Enviadas",
+    "private": "Privada",
+    "notesCount": "{{count}} notas",
+    "newNote": "Nueva nota",
+    "search": "Buscar notas...",
+    "edited": "Editada {{date}}",
+    "addTag": "Añadir etiqueta",
+    "notes": [
+      {
+        "title": "Lo que nunca te dije",
+        "date": "Hace 2 min",
+        "type": "inbox",
+        "body": [
+          "A quien se sienta a mi lado en la biblioteca: tu playlist es buenísima, y gracias por abrir siempre la ventana.",
+          "Nunca te lo dije, así que te lo digo aquí sin poner mi nombre."
+        ]
+      },
+      {
+        "title": "Con sinceridad",
+        "date": "Hace 1 h",
+        "type": "sent",
+        "body": [
+          "Tu charla fue mejor de lo que crees. La demo falló, pero a nadie le importó: la idea se entendió.",
+          "La próxima vez, respira antes de la primera diapositiva."
+        ]
+      },
+      {
+        "title": "Planes para el finde",
+        "date": "Ayer",
+        "type": "private",
+        "body": [
+          "Nada especial esta vez. Escalar el sábado, acabar el libro y llamar a mamá. Mañanas tranquilas y el móvil en silencio."
+        ]
+      },
+      {
+        "title": "Sobre tu sudadera",
+        "date": "El lunes",
+        "type": "inbox",
+        "body": ["Todavía tengo tu sudadera y me la pongo más de lo que debería.", "No pienso devolvértela."]
+      },
+      {
+        "title": "Ideas",
+        "date": "El domingo",
+        "type": "private",
+        "body": ["Un pódcast en el que la gente lee los mensajes que nunca envió. Sin nombres, solo voces."]
+      }
+    ]
+  }
+}

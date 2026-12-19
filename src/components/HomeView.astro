@@ -1,0 +1,13 @@
+---
+import HomeContent from './HomeContent.astro'
+import HomePage from './HomePage.astro'
+import HomeNavigationHeader from './HomeNavigationHeader.astro'
+import SiteLayout from '../layouts/SiteLayout.astro'
+---
+
+<SiteLayout>
+    <HomePage>
+        <HomeNavigationHeader />
+        <HomeContent />
+    </HomePage>
+</SiteLayout>

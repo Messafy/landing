@@ -4,20 +4,23 @@ import SpeedInsights from '@vercel/speed-insights/astro'
 import '@fontsource-variable/inter/opsz.css'
 import '../styles/tokens.css'
 import '../styles/base.css'
+import { defaultLocale, getLocale, localePath, locales, useTranslations } from '../i18n/index.js'
 
 interface Props {
-    title: string
+    title?: string
     description?: string
 }
 
-const {
-    title,
-    description = 'Messafy is a social space to create notes and send anonymous messages. Share opinions, secrets and confessions with others without revealing your identity.',
-} = Astro.props
+const locale = getLocale(Astro.currentLocale)
+const t = useTranslations(locale)
+const { title = t('meta.title'), description = t('meta.description') } = Astro.props
 
+const ogLocales = { en: 'en_US', es: 'es_ES' }
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href
+const alternates = locales.map(code => ({ code, href: new URL(localePath(code), Astro.site).href }))
+const defaultUrl = new URL(localePath(defaultLocale), Astro.site).href
 const socialImageUrl = new URL('/social-card.png', Astro.site).href
-const socialImageAlt = 'Messafy homepage: send anonymous messages, share opinions, secrets and confessions.'
+const socialImageAlt = t('meta.socialImageAlt')
 const robots = process.env.VERCEL_ENV === 'preview' ? 'noindex, nofollow' : 'index, follow'
 const website = {
     '@context': 'https://schema.org',
@@ -26,20 +29,17 @@ const website = {
     url: Astro.site?.href,
     description,
     image: socialImageUrl,
-    inLanguage: 'en',
+    inLanguage: locale,
 }
 ---
 
 <!doctype html>
-<html lang='en'>
+<html lang={locale}>
     <head>
         <meta charset='utf-8' />
         <link rel='icon' type='image/png' href='/messafy_icon.png' />
         <meta name='author' content='Luis Piquin Rey' />
-        <meta
-            name='keywords'
-            content='Messafy, anonymous messages, anonymous messaging, anonymous confessions, secrets, opinions, notes, social platform'
-        />
+        <meta name='keywords' content={t('meta.keywords')} />
         <meta name='viewport' content='width=device-width, initial-scale=1' />
         <meta name='color-scheme' content='dark' />
         <meta name='theme-color' content='#08090a' />
@@ -47,8 +47,18 @@ const website = {
         <meta name='generator' content={Astro.generator} />
         <meta name='robots' content={robots} />
         <link rel='canonical' href={canonicalUrl} />
+        {alternates.map(alternate => (
+            <link rel='alternate' hreflang={alternate.code} href={alternate.href} />
+        ))}
+        <link rel='alternate' hreflang='x-default' href={defaultUrl} />
         <meta property='og:type' content='website' />
         <meta property='og:site_name' content='Messafy' />
+        <meta property='og:locale' content={ogLocales[locale]} />
+        {locales
+            .filter(code => code !== locale)
+            .map(code => (
+                <meta property='og:locale:alternate' content={ogLocales[code]} />
+            ))}
         <meta property='og:title' content={title} />
         <meta property='og:description' content={description} />
         <meta property='og:url' content={canonicalUrl} />
@@ -64,6 +74,13 @@ const website = {
         <meta name='twitter:image:alt' content={socialImageAlt} />
         <script type='application/ld+json' set:html={JSON.stringify(website).replace(/</g, '\\u003c')} />
         <title>{title}</title>
+        {locale === defaultLocale && <script is:inline>
+            try {
+                const saved = localStorage.getItem('messafy-locale')
+                const preferred = saved || (navigator.language?.startsWith('es') ? 'es' : 'en')
+                if (preferred === 'es') location.replace('/es/' + location.hash)
+            } catch {}
+        </script>}
     </head>
     <body>
         <slot />

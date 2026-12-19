@@ -2,11 +2,12 @@
 import Link from './Link.astro'
 import TextBadge from './TextBadge.astro'
 import Text from './Text.astro'
-import { appUrls } from '../config/appUrls.js'
+import { getAppUrls } from '../config/appUrls.js'
 import { useTranslations } from '../i18n/index.js'
 import '../styles/home-hero-section.css'
 
 const t = useTranslations(Astro.currentLocale)
+const appUrls = getAppUrls(Astro.currentLocale)
 ---
 
 <section class='hero-section' aria-labelledby='hero-title'>

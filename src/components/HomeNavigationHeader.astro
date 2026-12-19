@@ -1,12 +1,13 @@
 ---
 import BrandLogo from './BrandLogo.astro'
 import Link from './Link.astro'
-import { appUrls } from '../config/appUrls.js'
+import { getAppUrls } from '../config/appUrls.js'
 import { getLocale, localePath, useTranslations } from '../i18n/index.js'
 import '../styles/home-navigation-header.css'
 
 const locale = getLocale(Astro.currentLocale)
 const t = useTranslations(locale)
+const appUrls = getAppUrls(locale)
 const otherLocale = locale === 'es' ? 'en' : 'es'
 ---
 
